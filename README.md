@@ -4,7 +4,7 @@ What is each metre of pitch-side advertising worth, judged only by where the mai
 
 SkillCorner's open tracking data gives the four corners of the TV picture on the grass, ten times a second. From those, this package recovers where the camera sits in the stand and how it pans, tilts and zooms, then works out which metre of board was in the picture, for how long, and how large.
 
-Status: research code. The pass marks are in [PREREG.md](PREREG.md). Everything tried, including failures, is in [RESEARCH_LEDGER.md](RESEARCH_LEDGER.md).
+Status: research code. The sealed test has been run: two results held, one was marginal and one failed. See [RESULT.md](RESULT.md). The pass marks were fixed first, in [PREREG.md](PREREG.md). Everything tried, including failures, is in [RESEARCH_LEDGER.md](RESEARCH_LEDGER.md).
 
 ```
 pip install -e .[test]
