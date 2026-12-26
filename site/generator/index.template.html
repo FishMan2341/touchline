@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touchline: what a pitch-side board gets on the main TV camera</title>
+<meta name="description" content="Behind-goal boards are two products sold as one. The half far from the camera got {{ratio}} times the main-camera airtime of the near half in six sealed matches.">
+<meta name="theme-color" content="#12683f">
+<link rel="canonical" href="https://fishman2341.github.io/touchline/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Touchline">
+<meta property="og:url" content="https://fishman2341.github.io/touchline/">
+<meta property="og:title" content="Boards behind the goal are two products sold as one">
+<meta property="og:description" content="The half far from the TV camera got {{ratio}} times the main-camera airtime of the near half. Drag a board around the pitch and see what it gets.">
+<meta property="og:image" content="https://fishman2341.github.io/touchline/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="A soccer pitch from above with main-camera airtime drawn as bars growing out of every metre of advertising board. The bars are tall on the far side and almost vanish near the camera.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<noscript><style>#stage,.desk{display:none!important}.nojs{display:block!important}.first{min-height:0!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+  <a class="mark" href="#main">Touchline</a>
+  <nav aria-label="Page">
+    <a href="#result">Result</a><a href="#test">Test</a><a href="#money">Money</a><a href="#limits">Limits</a><a href="https://github.com/FishMan2341/touchline">Code</a>
+  </nav>
+</header>
+<main id="main">
+
+<section class="pitch first" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="open">
+      <h1 id="h1">Boards behind the goal are two products sold as one</h1>
+      <p>On the main TV camera, the far half of those boards got {{ratio}} times the airtime of the half nearest the camera. Each board below counts its own seconds on screen. Drag the yellow one around the pitch to price it.</p>
+    </div>
+    <p class="nojs">The playable clip could not load here. It needs JavaScript. Everything below works without it.</p>
+    <div id="stage">
+      <div class="view">
+        <div class="tv"><canvas id="tv" role="img" aria-label="The TV picture redrawn from the camera's recovered position. Each board shows how many seconds it has been on screen."></canvas><p class="bug"><span class="vh">Match clock </span><b id="clock"></b><span>Main camera</span></p></div>
+        <div class="transport">
+          <button type="button" id="play-toggle">Play</button>
+          <label class="scrub"><span class="vh">Time in the clip</span><input type="range" id="scrub" min="0" max="{{clip_seconds}}" step="0.1" value="0"></label>
+          <fieldset><legend class="vh">Playback speed</legend><label><input type="radio" name="speed" value="1"><span>1&times;</span></label><label><input type="radio" name="speed" value="3" checked><span>3&times;</span></label></fieldset>
+        </div>
+      </div>
+      <div class="view">
+        <div class="plan"><canvas id="plan" role="img" aria-label="The pitch from above. Bars grow outward from every metre of board as it collects seconds on the main camera. Bars are longest on the far side and shortest behind the goals near the camera."></canvas><div id="handle" aria-hidden="true"></div><p class="nearby" aria-hidden="true"><b id="near-map"></b> by exposure<br><span id="near-club"></span> on the list</p></div>
+        <div class="transport">
+          <fieldset><legend>Airtime from</legend><label><input type="radio" name="view" value="clip" checked><span>this clip</span></label><label><input type="radio" name="view" value="match"><span>an average match</span></label></fieldset>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="desk">
+    <div class="wrap">
+      <div class="yours">
+        <label for="brand">Your board says</label>
+        <input id="brand" type="text" maxlength="16" autocomplete="off" spellcheck="false" value="YOUR BRAND">
+      </div>
+      <div class="where">
+        <p><label for="position">Position</label> <span id="where"></span></p>
+        <input type="range" id="position" min="0" max="238" step="1" value="185">
+        <div class="go">
+          <button type="button" data-go="119">Halfway</button><button type="button" data-go="185">Behind goal, far half</button><button type="button" data-go="225">Behind goal, near half</button>
+          <label>Length <select id="length"><option value="3">3 m</option><option value="6" selected>6 m (20 ft)</option><option value="10">10 m</option><option value="20">20 m</option></select></label>
+        </div>
+      </div>
+      <div class="gets">
+        <p><span>On the main camera</span> <b id="clip-seconds"></b> <span id="clip-of"></span></p>
+        <p><span>In an average match</span> <b id="match-time"></b></p>
+      </div>
+      <div class="costs">
+        <p class="lead">Its part of a &pound;100,000 perimeter</p>
+        <p><span>By exposure</span><i><i id="bar-map"></i></i><b id="by-map"></b></p>
+        <p><span>Rochdale AFC's list</span><i><i id="bar-club"></i></i><b id="by-club"></b></p>
+        <p id="verdict" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="result">
+  <div class="hoarding"><div class="wrap"><h2>The far half got {{ratio}} times the airtime</h2></div></div>
+  <div class="wrap two">
+    <div class="words">
+      <p>Airtime is the number of seconds a board spends in the picture of the main camera, the one high on the side of the stadium that follows play. We measured it in six matches that stayed unopened until the method was fixed.</p>
+      <p>The average was {{ratio}} times, with a 95% interval of {{ratio_lo}} to {{ratio_hi}}. No single match fell below {{ratio_min}}.</p>
+      <p>The view explains it. The camera looks across the pitch, so the near end of each goal line is almost always below the bottom of the picture.</p>
+      <p>Take a 6 m board 20 m from the centre of the goal. Of a &pound;100,000 perimeter, it earns &pound;{{far_price}} on the far side and &pound;{{near_price}} on the near side when the money follows main-camera exposure, which is time on screen and size in the picture combined. One price behind the goal charges &pound;{{one_price}} for either.</p>
+    </div>
+    <figure><figcaption><h3>Behind the goal, metre by metre</h3><p>Average of both ends, {{matches}} matches</p></figcaption>{{chart_profile}}</figure>
+  </div>
+  <div class="wrap two flip">
+    <figure><figcaption><h3>Far half compared with near half, each test match</h3></figcaption>{{chart_ratios}}</figure>
+    <div class="words">
+      <p>Before the six matches were downloaded, the pass mark was written down: the low end of the interval had to be above 3 times. It was {{ratio_lo}}.</p>
+      <p>If a sponsor is paying for main-camera airtime, the two halves need two prices.</p>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <div class="hoarding"><div class="wrap"><h2>The map beat a zone price list in {{wins}}&nbsp;of&nbsp;{{n}} unseen matches</h2><p class="ad" aria-hidden="true"><b data-brand>Your brand</b><span data-yours="share"></span></p></div></div>
+  <div class="wrap">
+    <div class="cols">
+      <p>The map is the average exposure of each metre of board over {{trained}} other matches. The rival is a standard price list with six zones and one price per metre in each.</p>
+      <p>To score them, spread a budget the way each one says, then compare it with what the match showed. The share of money on the wrong metres was {{err_map}}% for the map and {{err_six}}% for the price list. The gain is {{gain}} points (95% interval {{gain_lo}} to {{gain_hi}}).</p>
+      <p><strong>That gain is small.</strong> Most of the value comes from one simple change. Giving the boards behind the goals three prices in place of one cuts the misplaced money from {{err_four1}}% to {{err_six1}}%.</p>
+    </div>
+    <figure><figcaption><h3>Money on the wrong metres, by way of pricing</h3><p>Each dot is one of the six test matches. The bar is their average.</p></figcaption>{{chart_ladder}}</figure>
+  </div>
+</section>
+
+<section id="money">
+  <div class="hoarding"><div class="wrap"><h2>How a &pound;100,000 perimeter budget would move</h2><p class="ad" aria-hidden="true"><b data-brand>Your brand</b><span data-yours="price"></span></p></div></div>
+  <div class="wrap two wide">
+    <div class="words">
+      <p><a href="https://rochdaleafc.co.uk/perimeter-advertising-boards/">Rochdale AFC</a> publishes what it charges for a 20 ft board per season: &pound;{{roch_goal_price}} behind the goal, &pound;{{roch_arc_price}} on the TV arc and &pound;{{roch_corner_price}} at the corners. Spread &pound;100,000 over {{metres}} m of boards at those rates and about &pound;{{roch_goal}} lands behind the goals. Split by main-camera exposure, it is about &pound;{{map_goal}}.</p>
+      <p>Nielsen, a media research firm, put per-match values on Premier League board zones in 2020, <a href="https://www.sportspro.com/news/premier-league-sponsorship-value-stadium-wraps-behind-closed-doors/">reported by SportsPro</a>. Those are closer. About &pound;{{niel_move}} would move.</p>
+      <p>This part is exploratory. We worked it out after the test, using all {{matches}} matches.</p>
+      <p>It does not show that a price is wrong. A club may charge more behind the goal for the crowd, for replays or because boards there are scarce, and none of that is measured here.</p>
+    </div>
+    <div class="cardbox">{{rate_card}}
+    <p class="small">Rochdale's page is undated and does not say where the TV arc ends. We read it as the far side up to the corners. If it means halfway only, &pound;{{alt_move}} would move. Nielsen's zones were assumed to be equal in length, at the middle of each published range, with its corner figure used for the wings.</p></div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="hoarding"><div class="wrap"><h2>What failed and what is missing</h2></div></div>
+  <div class="wrap pair">
+    <figure><figcaption><h3>The stadium-specific model missed its mark</h3><p>It adjusted the map for where each stadium's camera sits. The average gain was {{st_gain}} points, but the interval runs from {{st_lo}} to {{st_hi}}. At Sky Stadium, new to the model, it did worse than the price list: {{sky_model}}% misplaced against {{sky_list}}%.</p></figcaption>{{chart_gains}}</figure>
+    <figure><figcaption><h3>{{unseen_lo}}% to {{unseen_hi}}% of frames are unseen</h3><p>Replays, close-ups and cutaways are not in the data. They do show boards, so this is main-camera exposure and should not be read as the whole broadcast.</p></figcaption>{{chart_coverage}}</figure>
+  </div>
+  <div class="wrap">
+    <dl class="gaps">
+      <div><dt>Other cameras soften the pattern</dt><dd>A <a href="https://doi.org/10.1371/journal.pone.0223662">published count of every camera</a> at one stadium found sideline boards got {{pub_side}} times the exposure of goal boards. Our method gives {{our_side}} for that layout. For the far and near halves behind the goal, the count found about {{pub_far}} and ours gives {{our_far}}.</dd></div>
+      <div><dt>One league, {{matches}} matches</dt><dd>All are from Australia's A-League Men, at {{stadiums}} stadiums. Other leagues place and move their cameras differently.</dd></div>
+      <div><dt>Board positions are assumed</dt><dd>We put them {{offset}} m behind the lines and {{height}} m tall. The far and near gap also held at {{offsets}} m, but no stadium was measured. In the TV picture at the top we draw them twice as tall, so the numbers are readable. Boards on the camera's own side face away and are left out.</dd></div>
+      <div><dt>Players in the way are ignored</dt><dd>A board counts as visible even when a player, a goal post or a substitute stands in front of it.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="method" class="pitch">
+  <div class="wrap">
+    <h2>The picture's corners give away the camera's seat</h2>
+    <div class="cols">
+      <p>SkillCorner's open tracking data lists where the four corners of the TV picture land on the grass, ten times a second. If the camera stays in one seat for a half, those corners fix where the seat is, and where the camera pointed and how far it zoomed in every frame. No video is needed.</p>
+      <p>The seats came out {{seat_near}} to {{seat_far}} m from the centre spot and {{seat_low}} to {{seat_high}} m up. In the six test matches the refitted corners missed the published ones by a median of {{misfit_lo}} to {{misfit_hi}} m. We found no surveyed camera position to check against, and two matches at Kayo Stadium gave heights {{kayo_gap}} m apart, so treat the heights as rough.</p>
+    </div>
+    <figure><figcaption><h3>Recovered camera seats, seen from the side at true scale</h3></figcaption>{{chart_seats}}</figure>
+    <div class="try">
+      <div><h2>Price a board from the command line</h2>
+      <p>Give it a side, a position and a length. It needs Python and no data download.</p>
+      <p><a class="button" href="https://github.com/FishMan2341/touchline">Get the code on GitHub</a></p></div>
+      <pre tabindex="0" role="region" aria-label="Example command and its output"><code><b>python -m touchline price --side right --at 20 --length 6</b>
+
+{{cli}}</code></pre>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <p>AI agents did the research and wrote the code. The rules were fixed in <a href="https://github.com/FishMan2341/touchline/blob/main/PREREG.md">a pre-registration</a>, the outcome is in <a href="https://github.com/FishMan2341/touchline/blob/main/RESULT.md">the result file</a>, and every idea that was tried, including the failures, is in <a href="https://github.com/FishMan2341/touchline/blob/main/RESEARCH_LEDGER.md">the ledger</a>.</p>
+  <p>Tracking data: <a href="https://github.com/SkillCorner/opendata">SkillCorner Open Data</a>, MIT licence. Thanks to SkillCorner and PySport for publishing it. Not affiliated with SkillCorner, Nielsen, any club or any broadcaster. Typeface: Archivo, SIL Open Font License.</p>
+</div></footer>
+</body>
+</html>
+<!-- typed: 20 ft -->
+<!-- typed: £100,000 -->
+<!-- typed: 6 m board 20 m from the centre -->
+<!-- typed: Share image, 1200 by 627 -->
+<!-- typed: 95% -->
+<!-- typed: above 3 times -->
+<!-- typed: in 2020 -->
+<!-- typed: 1× -->
+<!-- typed: 3× -->
+<!-- typed: 3 m -->
+<!-- typed: 6 m (20 ft) -->
+<!-- typed: 10 m -->
+<!-- typed: 20 m -->
+<!-- typed: python -m touchline price --side right --at 20 --length 6 -->

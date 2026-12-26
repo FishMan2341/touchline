@@ -82,3 +82,36 @@ def test_exported_segment_matches_the_package_projection():
     on, _ = boards.exposure(pose, np.array(s["seat"]), np.array(g["boards"]["segments"]))
     assert on.any(1).mean() > .95            # the main camera nearly always shows some board
     assert not {"player_id", "name"} & set(s)
+
+
+def test_price_of_whole_perimeter_matches_the_published_split():
+    import json, os
+    from touchline import data, price
+    b = json.load(open(os.path.join(data.ROOT, "results", "followup.json")))["budget"]
+    want = dict(map=b["exposure_map"], rochdale=b["plans"]["rochdale, arc = far side up to the corners"]["split"],
+                nielsen=b["plans"]["nielsen midpoints, zones treated as equal length"]["split"])
+    for name, w in want.items():
+        far = price.quote("far", 0, 105)[name]
+        goal = sum(price.quote(s, 17, 33)[name] for s in ("left", "right"))
+        near = sum(price.quote(s, -16.5, 34)[name] for s in ("left", "right"))
+        assert abs(far - w["halfway"] - w["wing"] - w["corner"]) < 5
+        assert abs(goal - w["goal_far_side"]) < 5 and abs(near - w["goal_camera_side"]) < 5
+
+
+def test_board_that_does_not_fit_is_refused():
+    import pytest
+    from touchline import price
+    with pytest.raises(ValueError):
+        price.quote("left", 33, 6)
+
+
+def test_page_matches_the_result_files():
+    import importlib.util, json, os
+    from touchline import data
+    site = os.path.join(data.ROOT, "site")
+    spec = importlib.util.spec_from_file_location("build", os.path.join(site, "generator", "build.py"))
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    read = lambda *p: open(os.path.join(site, *p), encoding="utf-8").read()
+    assert b.fill(read("generator", "index.template.html"), b.values()) == read("index.html")
+    assert json.loads(json.dumps(b.clip())) == json.loads(read("data.json"))
