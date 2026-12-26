@@ -24,3 +24,11 @@ StatsBomb 360 footprints were explored early on. Their terms bar commercial use 
 ## Differences between the exploration scripts and this package
 
 The package is a rewrite. It takes evenly spaced frames where the scripts sampled at random, and reproduces the exploration scores to within 0.1 points.
+
+## After the freeze
+
+| # | Step | Outcome |
+|---|---|---|
+| 13 | Sealed test, one run | Map and near/far gap pass, camera recovery passes barely, stadium model fails. See `RESULT.md`. |
+| 14 | Follow-up on all 20 matches | Exploratory. Swings, stronger team's end, budget re-split. See `FOLLOWUP.md`. The 10-point gap used for the "clear favourite" row was picked by hand and only one cut was tried. |
+| 15 | Price lists | Three found with prices by position. A FNB Stadium rate card refused automated access and was not used. An Accrington Stanley page loaded empty. |

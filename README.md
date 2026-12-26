@@ -13,6 +13,8 @@ python -m touchline fetch      # streams about 1.3 GB, keeps about 55 MB
 python -m touchline explore
 ```
 
+What was learned afterwards is in [FOLLOWUP.md](FOLLOWUP.md), clearly marked as exploratory.
+
 All figures are **main-camera airtime**. Replays, close-ups and cutaways are not in the data, so this is not total TV exposure and not a media value.
 
 Data: [SkillCorner Open Data](https://github.com/SkillCorner/opendata), MIT licence, copyright SkillCorner. Thanks to SkillCorner and PySport for publishing it. Code: MIT.

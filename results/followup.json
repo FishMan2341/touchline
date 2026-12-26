@@ -1,0 +1,294 @@
+{
+ "note": "Exploratory, after the sealed test, all 20 matches. Main-camera exposure only.",
+ "swings": {
+  "top": [
+   {
+    "side": "far",
+    "metre": 4.0,
+    "mean": 1.96,
+    "sd": 0.25,
+    "low": 1.56,
+    "high": 2.37
+   },
+   {
+    "side": "far",
+    "metre": 5.0,
+    "mean": 1.95,
+    "sd": 0.25,
+    "low": 1.55,
+    "high": 2.38
+   },
+   {
+    "side": "far",
+    "metre": 7.0,
+    "mean": 1.94,
+    "sd": 0.25,
+    "low": 1.51,
+    "high": 2.4
+   },
+   {
+    "side": "far",
+    "metre": 6.0,
+    "mean": 1.95,
+    "sd": 0.25,
+    "low": 1.53,
+    "high": 2.4
+   },
+   {
+    "side": "far",
+    "metre": 8.0,
+    "mean": 1.93,
+    "sd": 0.25,
+    "low": 1.5,
+    "high": 2.38
+   },
+   {
+    "side": "far",
+    "metre": 14.0,
+    "mean": 1.88,
+    "sd": 0.24,
+    "low": 1.42,
+    "high": 2.33
+   },
+   {
+    "side": "far",
+    "metre": 3.0,
+    "mean": 1.96,
+    "sd": 0.24,
+    "low": 1.57,
+    "high": 2.36
+   },
+   {
+    "side": "far",
+    "metre": 9.0,
+    "mean": 1.93,
+    "sd": 0.24,
+    "low": 1.49,
+    "high": 2.38
+   },
+   {
+    "side": "far",
+    "metre": 13.0,
+    "mean": 1.89,
+    "sd": 0.24,
+    "low": 1.43,
+    "high": 2.33
+   },
+   {
+    "side": "far",
+    "metre": 15.0,
+    "mean": 1.88,
+    "sd": 0.24,
+    "low": 1.43,
+    "high": 2.34
+   }
+  ],
+  "steadiest_far": [
+   {
+    "side": "far",
+    "metre": -19.0,
+    "mean": 1.78,
+    "sd": 0.15,
+    "low": 1.5,
+    "high": 2.09
+   },
+   {
+    "side": "far",
+    "metre": -20.0,
+    "mean": 1.76,
+    "sd": 0.15,
+    "low": 1.47,
+    "high": 2.06
+   },
+   {
+    "side": "far",
+    "metre": -18.0,
+    "mean": 1.8,
+    "sd": 0.16,
+    "low": 1.52,
+    "high": 2.13
+   },
+   {
+    "side": "far",
+    "metre": -21.0,
+    "mean": 1.74,
+    "sd": 0.15,
+    "low": 1.45,
+    "high": 2.04
+   },
+   {
+    "side": "far",
+    "metre": -17.0,
+    "mean": 1.82,
+    "sd": 0.16,
+    "low": 1.53,
+    "high": 2.18
+   }
+  ],
+  "zones": {
+   "halfway": {
+    "mean": 1.91,
+    "sd_of_single_metre": 0.22,
+    "relative_sd": 0.11
+   },
+   "wing": {
+    "mean": 1.67,
+    "sd_of_single_metre": 0.18,
+    "relative_sd": 0.11
+   },
+   "corner": {
+    "mean": 1.31,
+    "sd_of_single_metre": 0.2,
+    "relative_sd": 0.15
+   },
+   "goal, camera side": {
+    "mean": 0.18,
+    "sd_of_single_metre": 0.09,
+    "relative_sd": 0.55
+   },
+   "goal, middle": {
+    "mean": 0.67,
+    "sd_of_single_metre": 0.19,
+    "relative_sd": 0.3
+   },
+   "goal, far side": {
+    "mean": 0.68,
+    "sd_of_single_metre": 0.15,
+    "relative_sd": 0.22
+   }
+  }
+ },
+ "strength": {
+  "measure": "regular-season points at season end, known only afterwards",
+  "all_matches": [
+   0.585,
+   0.537,
+   0.634
+  ],
+  "above_half": 14,
+  "n": 20,
+  "gap_10_or_more": [
+   0.599,
+   0.536,
+   0.661
+  ],
+  "gap_10_n": 13,
+  "gap_10_above_half": 10,
+  "home_side": [
+   0.529,
+   0.467,
+   0.591
+  ],
+  "per_half_range": [
+   0.374,
+   0.84
+  ],
+  "fixed_end_share_range": [
+   0.38,
+   0.72
+  ]
+ },
+ "budget": {
+  "budget": 100000,
+  "metres": {
+   "halfway": 35,
+   "wing": 34,
+   "corner": 36,
+   "goal_far_side": 66,
+   "goal_camera_side": 68
+  },
+  "exposure_map": {
+   "halfway": 27929,
+   "wing": 23707,
+   "corner": 19660,
+   "goal_far_side": 19507,
+   "goal_camera_side": 9196
+  },
+  "plans": {
+   "rochdale, arc = far side up to the corners": {
+    "split": {
+     "halfway": 12660,
+     "wing": 12298,
+     "corner": 10417,
+     "goal_far_side": 31830,
+     "goal_camera_side": 32795
+    },
+    "moved": 35922,
+    "moved_95": [
+     33690,
+     38311
+    ],
+    "exposure_per_pound": {
+     "halfway": 2.21,
+     "wing": 1.93,
+     "corner": 1.89,
+     "goal_far_side": 0.61,
+     "goal_camera_side": 0.28
+    }
+   },
+   "rochdale, arc = halfway only": {
+    "split": {
+     "halfway": 13201,
+     "wing": 8549,
+     "corner": 10862,
+     "goal_far_side": 33191,
+     "goal_camera_side": 34197
+    },
+    "moved": 38684,
+    "moved_95": [
+     36453,
+     41073
+    ],
+    "exposure_per_pound": {
+     "halfway": 2.12,
+     "wing": 2.77,
+     "corner": 1.81,
+     "goal_far_side": 0.59,
+     "goal_camera_side": 0.27
+    }
+   },
+   "nielsen midpoints, zones treated as equal length": {
+    "split": {
+     "halfway": 30375,
+     "wing": 14754,
+     "corner": 15622,
+     "goal_far_side": 19332,
+     "goal_camera_side": 19918
+    },
+    "moved": 13895,
+    "moved_95": [
+     13201,
+     14742
+    ],
+    "exposure_per_pound": {
+     "halfway": 0.92,
+     "wing": 1.61,
+     "corner": 1.26,
+     "goal_far_side": 1.01,
+     "goal_camera_side": 0.46
+    }
+   },
+   "same price per metre": {
+    "split": {
+     "halfway": 14644,
+     "wing": 14226,
+     "corner": 15063,
+     "goal_far_side": 27615,
+     "goal_camera_side": 28452
+    },
+    "moved": 27364,
+    "moved_95": [
+     25132,
+     29753
+    ],
+    "exposure_per_pound": {
+     "halfway": 1.91,
+     "wing": 1.67,
+     "corner": 1.31,
+     "goal_far_side": 0.71,
+     "goal_camera_side": 0.32
+    }
+   }
+  }
+ }
+}

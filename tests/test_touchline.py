@@ -68,3 +68,17 @@ def test_misplaced_budget_and_tariff():
 def test_interval_is_student_t():
     m, lo, hi = score.interval([1, 2, 3])
     assert m == 2 and np.isclose(hi - m, 4.3027 / np.sqrt(3), atol=1e-3)
+
+
+def test_exported_segment_matches_the_package_projection():
+    import json, os
+    from touchline import data
+    web = os.path.join(data.ROOT, "web")
+    g, s, e = (json.load(open(os.path.join(web, n + ".json"))) for n in ("geometry", "segment", "exposure"))
+    assert len(g["boards"]["segments"]) == len(e["mean"]) == boards.N
+    assert len(s["pose"]) == len(s["ball_cm"]) == len(s["players"]) == 450
+    pose = np.array(s["pose"]) * s["pose_scale"]
+    pose[:, 2] = np.log(pose[:, 2])
+    on, _ = boards.exposure(pose, np.array(s["seat"]), np.array(g["boards"]["segments"]))
+    assert on.any(1).mean() > .95            # the main camera nearly always shows some board
+    assert not {"player_id", "name"} & set(s)
