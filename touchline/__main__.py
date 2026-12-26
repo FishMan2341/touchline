@@ -1,0 +1,16 @@
+import json
+import sys
+from . import data, score
+
+cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+if cmd == "fetch":
+    for m in data.split()["explore"]:
+        data.fetch(m)
+elif cmd in ("explore", "sealed"):
+    out = getattr(score, cmd)()
+    out.pop("matches")
+    print(json.dumps(out, indent=1))
+elif cmd == "freeze":
+    score.freeze()
+else:
+    sys.exit("usage: python -m touchline [fetch | explore | freeze | sealed]")

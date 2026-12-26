@@ -1,0 +1,70 @@
+import numpy as np
+from touchline import boards, camera, models, score
+
+SEAT = np.array([1.5, -62., 16.])
+
+
+def scene(n=300, seed=0):
+    r = np.random.default_rng(seed)
+    tx, ty = r.uniform(-38, 38, n), r.uniform(-8, 12, n)
+    dy = ty - SEAT[1]
+    dist = np.hypot(tx - SEAT[0], dy)
+    return np.c_[np.arctan2(tx - SEAT[0], dy), np.arctan2(SEAT[2], dist), np.log(r.uniform(3.2, 5, n))]
+
+
+def test_known_camera_is_recovered_from_corners():
+    pose = scene()
+    C = camera.corners(pose, SEAT)
+    seat = camera.find_seat(C)
+    assert np.abs(seat - SEAT).max() < .05
+    got, misfit = camera.solve_pose(seat, C)
+    assert np.abs(got - pose).max() < 2e-3 and misfit.max() < .02
+
+
+def test_recovery_survives_corner_noise():
+    C = camera.corners(scene(), SEAT)
+    noisy = C + np.random.default_rng(1).normal(0, .2, C.shape) * np.array([1, 0, 1, 1, 1, 1, 1, 0])
+    seat = camera.find_seat(noisy)
+    assert np.hypot(*(seat - SEAT)[:2]) < 1.5 and abs(seat[2] - SEAT[2]) < 1.
+
+
+def test_exposure_matches_hand_projection():
+    # level look straight at the far boards: depth d, focal f -> width f/d, height .9 f/d (frame is 2 by 2*9/16)
+    seat = np.array([0., -60., .45])
+    pose = np.array([[0., 0., np.log(4.)]])
+    on, area = boards.exposure(pose, seat, boards.segments())
+    i = 52                                       # x = 0
+    d = 34 + 4 + 60
+    assert on[0, i] and np.isclose(area[0, i], (4 / d) * (.9 * 4 / d) / (4 * 9 / 16))
+    assert not on[0, 0]                          # x = -52 is outside a +-24.5 m view
+
+
+def test_layout_and_symmetry():
+    S = boards.segments(105, 68, 4)
+    assert S.shape == (boards.N, 2, 2)
+    assert np.allclose(S[boards.LEFT][:, 0, 0], -56.5) and np.allclose(S[:105, 0, 1], 38)
+    v = np.random.default_rng(0).random(boards.N)
+    s = boards.symmetric(v)
+    assert np.isclose(s.sum(), v.sum()) and np.allclose(s[boards.LEFT], s[boards.RIGHT])
+
+
+def test_replay_reproduces_its_own_camera():
+    from touchline import data
+    pose = scene(400)
+    seat = SEAT * [0, 1, 1]
+    direct = models.unit(boards.symmetric(boards.totals(pose, seat, boards.segments())[1]))
+    again = models.replay(seat, data.aims(pose, seat), 105, 68)
+    assert models.misplaced(again, direct) < .5
+
+
+def test_misplaced_budget_and_tariff():
+    a, b = np.zeros(239), np.zeros(239)
+    a[0], b[1] = 1, 1
+    assert models.misplaced(a, a) == 0 and models.misplaced(a, b) == 100
+    t = models.tariff(np.random.default_rng(0).random((3, 239)), models.ZONE6)
+    assert len(np.unique(t.round(12))) == 6 and np.isclose(t.sum(), 1)
+
+
+def test_interval_is_student_t():
+    m, lo, hi = score.interval([1, 2, 3])
+    assert m == 2 and np.isclose(hi - m, 4.3027 / np.sqrt(3), atol=1e-3)

@@ -1,0 +1,367 @@
+{
+ "mean_misplaced_pct": {
+  "flat": 27.84,
+  "zone4": 11.2,
+  "bell": 10.88,
+  "zone6": 8.23,
+  "learned_map": 7.34,
+  "stadium": 6.42
+ },
+ "gain_over_zone6": {
+  "learned_map": {
+   "mean_lo_hi": [
+    0.89,
+    0.636,
+    1.145
+   ],
+   "wins": 14,
+   "n": 14,
+   "venue_level": [
+    0.946,
+    0.585,
+    1.306
+   ],
+   "venues": 7
+  },
+  "stadium": {
+   "mean_lo_hi": [
+    1.814,
+    0.242,
+    3.385
+   ],
+   "wins": 11,
+   "n": 14,
+   "venue_level": [
+    1.569,
+    -0.095,
+    3.234
+   ],
+   "venues": 7
+  }
+ },
+ "far_near_ratio": {
+  "geomean_lo_hi": [
+   5.51,
+   4.72,
+   6.45
+  ],
+  "per_match": [
+   6.89,
+   7.01,
+   6.88,
+   6.28,
+   5.52,
+   4.82,
+   6.5,
+   5.48,
+   4.44,
+   3.79,
+   9.28,
+   3.38,
+   4.97,
+   4.65
+  ]
+ },
+ "misfit_median_m": [
+  0.072,
+  0.042,
+  0.066,
+  0.112,
+  0.049,
+  0.106,
+  0.08,
+  0.055,
+  0.053,
+  0.194,
+  0.063,
+  0.073,
+  0.119,
+  0.193
+ ],
+ "misfit_p95_m": [
+  0.25,
+  0.217,
+  0.163,
+  0.228,
+  0.15,
+  0.186,
+  0.17,
+  0.228,
+  0.213,
+  0.395,
+  0.29,
+  0.254,
+  0.399,
+  0.318
+ ],
+ "half_seat_shift_m": [
+  0.19,
+  0.01,
+  0.25,
+  0.06,
+  0.01,
+  0.05,
+  0.02,
+  0.02,
+  0.02,
+  0.06,
+  0.05,
+  0.0,
+  0.01,
+  0.01
+ ],
+ "matches": [
+  {
+   "match": 1886347,
+   "venue": "Mount Smart Stadium",
+   "seat": [
+    -0.0,
+    -92.0,
+    19.0
+   ],
+   "covered": 0.636,
+   "error": {
+    "flat": 35.332,
+    "zone4": 10.442,
+    "bell": 10.319,
+    "zone6": 10.022,
+    "learned_map": 9.817,
+    "stadium": 4.435
+   }
+  },
+  {
+   "match": 1899585,
+   "venue": "Mount Smart Stadium",
+   "seat": [
+    -0.3,
+    -90.8,
+    22.0
+   ],
+   "covered": 0.569,
+   "error": {
+    "flat": 30.5,
+    "zone4": 9.405,
+    "bell": 9.247,
+    "zone6": 5.863,
+    "learned_map": 5.363,
+    "stadium": 5.443
+   }
+  },
+  {
+   "match": 1927964,
+   "venue": "CommBank Stadium",
+   "seat": [
+    0.4,
+    -64.6,
+    20.1
+   ],
+   "covered": 0.664,
+   "error": {
+    "flat": 30.767,
+    "zone4": 12.026,
+    "bell": 11.605,
+    "zone6": 8.121,
+    "learned_map": 6.829,
+    "stadium": 8.451
+   }
+  },
+  {
+   "match": 1953632,
+   "venue": "Central Coast Stadium",
+   "seat": [
+    0.4,
+    -70.5,
+    14.8
+   ],
+   "covered": 0.624,
+   "error": {
+    "flat": 33.81,
+    "zone4": 9.618,
+    "bell": 8.958,
+    "zone6": 7.737,
+    "learned_map": 7.065,
+    "stadium": 4.706
+   }
+  },
+  {
+   "match": 1959846,
+   "venue": "AAMI Park",
+   "seat": [
+    1.5,
+    -55.5,
+    10.2
+   ],
+   "covered": 0.62,
+   "error": {
+    "flat": 21.622,
+    "zone4": 15.313,
+    "bell": 15.347,
+    "zone6": 11.225,
+    "learned_map": 10.214,
+    "stadium": 7.846
+   }
+  },
+  {
+   "match": 1986691,
+   "venue": "Bankwest Stadium",
+   "seat": [
+    0.4,
+    -64.2,
+    20.3
+   ],
+   "covered": 0.609,
+   "error": {
+    "flat": 20.563,
+    "zone4": 14.721,
+    "bell": 14.647,
+    "zone6": 10.477,
+    "learned_map": 9.119,
+    "stadium": 6.783
+   }
+  },
+  {
+   "match": 1996435,
+   "venue": "Sydney Football Stadium",
+   "seat": [
+    0.2,
+    -72.2,
+    20.1
+   ],
+   "covered": 0.664,
+   "error": {
+    "flat": 25.248,
+    "zone4": 11.67,
+    "bell": 11.731,
+    "zone6": 6.93,
+    "learned_map": 5.904,
+    "stadium": 6.888
+   }
+  },
+  {
+   "match": 2006229,
+   "venue": "Melbourne Rectangular Stadium",
+   "seat": [
+    1.7,
+    -56.2,
+    9.2
+   ],
+   "covered": 0.631,
+   "error": {
+    "flat": 25.928,
+    "zone4": 9.872,
+    "bell": 9.309,
+    "zone6": 6.401,
+    "learned_map": 5.31,
+    "stadium": 6.175
+   }
+  },
+  {
+   "match": 2006363,
+   "venue": "AAMI Park",
+   "seat": [
+    1.7,
+    -55.4,
+    10.1
+   ],
+   "covered": 0.641,
+   "error": {
+    "flat": 26.228,
+    "zone4": 10.97,
+    "bell": 10.932,
+    "zone6": 6.931,
+    "learned_map": 6.442,
+    "stadium": 6.185
+   }
+  },
+  {
+   "match": 2007448,
+   "venue": "Hbf Park",
+   "seat": [
+    0.0,
+    -67.9,
+    15.4
+   ],
+   "covered": 0.644,
+   "error": {
+    "flat": 21.676,
+    "zone4": 11.876,
+    "bell": 11.6,
+    "zone6": 8.901,
+    "learned_map": 7.916,
+    "stadium": 8.926
+   }
+  },
+  {
+   "match": 2007721,
+   "venue": "Mount Smart Stadium",
+   "seat": [
+    0.1,
+    -91.5,
+    21.6
+   ],
+   "covered": 0.682,
+   "error": {
+    "flat": 38.662,
+    "zone4": 13.453,
+    "bell": 13.143,
+    "zone6": 13.454,
+    "learned_map": 13.143,
+    "stadium": 4.865
+   }
+  },
+  {
+   "match": 2010085,
+   "venue": "AAMI Park",
+   "seat": [
+    1.4,
+    -54.4,
+    11.8
+   ],
+   "covered": 0.682,
+   "error": {
+    "flat": 26.232,
+    "zone4": 7.955,
+    "bell": 7.229,
+    "zone6": 5.782,
+    "learned_map": 5.229,
+    "stadium": 6.924
+   }
+  },
+  {
+   "match": 2015213,
+   "venue": "Ironbark Fields",
+   "seat": [
+    -0.2,
+    -54.6,
+    10.1
+   ],
+   "covered": 0.661,
+   "error": {
+    "flat": 27.053,
+    "zone4": 11.009,
+    "bell": 10.551,
+    "zone6": 7.353,
+    "learned_map": 5.668,
+    "stadium": 7.098
+   }
+  },
+  {
+   "match": 2016236,
+   "venue": "Ironbark Fields",
+   "seat": [
+    0.3,
+    -55.7,
+    9.4
+   ],
+   "covered": 0.611,
+   "error": {
+    "flat": 26.104,
+    "zone4": 8.47,
+    "bell": 7.712,
+    "zone6": 6.079,
+    "learned_map": 4.792,
+    "stadium": 5.158
+   }
+  }
+ ]
+}
