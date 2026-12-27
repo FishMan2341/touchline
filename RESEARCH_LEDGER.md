@@ -32,3 +32,4 @@ The package is a rewrite. It takes evenly spaced frames where the scripts sample
 | 13 | Sealed test, one run | Map and near/far gap pass, camera recovery passes barely, stadium model fails. See `RESULT.md`. |
 | 14 | Follow-up on all 20 matches | Exploratory. Swings, stronger team's end, budget re-split. See `FOLLOWUP.md`. The 10-point gap used for the "clear favourite" row was picked by hand and only one cut was tried. |
 | 15 | Price lists | Three found with prices by position. A FNB Stadium rate card refused automated access and was not used. An Accrington Stanley page loaded empty. |
+| 16 | Check before release | The frozen far/near code left out the middle nine metres. Full halves give 3.79, not 4.85. The misfit had halved the weight of the far corners. See the end of `RESULT.md`. |

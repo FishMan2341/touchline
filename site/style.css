@@ -72,6 +72,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:26px;background:#fff;borde
 .yours input{width:100%;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;padding:4px 0;font:800 21px/1.2 var(--wide);letter-spacing:-.02em;text-transform:uppercase}
 .yours input:focus-visible{outline-color:var(--ink);outline-offset:4px}
 .where,.gets,.costs{padding:16px 0}
+.where p{margin-bottom:8px}
 .where label:first-child{font-weight:700;margin-right:8px}
 .go{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
 .go button{font-size:14px;padding:7px 11px;border-width:1px}

@@ -1,12 +1,12 @@
 # Touchline
 
-**Advertising boards behind the goal are sold as one product. On the main TV camera they are two.** In six matches kept sealed for the test, the half far from the camera got 4.85 times the main-camera airtime of the near half (95% interval 4.08 to 5.77).
+**One price behind the goal covers two very different boards.** On the main TV camera, in six matches kept sealed for the test, the half far from the camera got 3.8 times the airtime of the near half (95% interval 3.3 to 4.3). Replays and close-ups are not counted. The one club price list used here (Rochdale AFC) and Nielsen's 2020 estimates each put a single figure on the whole area behind the goal.
 
 ![The TV picture redrawn from the recovered camera. Each board shows the seconds it has spent on screen, from 24 at the far end of the goal line to 10 nearer the camera.](site/share.png)
 
 Open tracking data records where the four corners of the TV picture land on the grass. From those corners this code works out where the camera sat, where it pointed and how far it zoomed, and then how long each metre of board was in the picture. It never looks at video.
 
-The playable version is in [`site/`](site). It will be at https://fishman2341.github.io/touchline/ once this repository is public. To open it now:
+**Playable version: https://fishman2341.github.io/touchline/**. The files are in [`site/`](site). To open it locally:
 
 ```
 python -m http.server -d site
@@ -47,18 +47,20 @@ The pass marks were written and pushed before the six test matches were download
 |---|---|---|
 | Does a map learned from 14 matches beat a six-zone price list? | 7.10% of a budget on the wrong metres against 7.96%. Gain 0.86 points (0.57 to 1.15), better in 6 of 6 | Pass |
 | Does a model built for each stadium beat the list? | Gain 1.09 points (-1.10 to 3.28) | **Fail** |
-| Is the far half behind the goal above 3 times the near half? | 4.85 times (4.08 to 5.77) | Pass |
-| Is the camera recovered accurately? | Median misfit 0.07 to 0.25 m, against a limit of 0.25 m | Pass, barely |
+| Is the far half behind the goal above 3 times the near half? | 3.8 times (3.3 to 4.3) for full halves. The frozen code left out the middle nine metres and gave 4.85 (4.08 to 5.77) | Pass either way |
+| Is the camera recovered accurately? | Median misfit 0.07 to 0.25 m as scored, against a limit of 0.25 m. The score halved the weight of the two far corners; at full weight Sky Stadium is 0.33 m | Pass as scored, fail at full weight |
+
+A check before release found the two mismatches in the last two rows. They are written up in [RESULT.md](RESULT.md#check-before-release), and `python -m touchline audit` recomputes them.
 
 The map's gain is small. Most of the value comes from splitting the behind-goal boards into three prices, which cuts the misplaced money from 10.7% to 8.0%.
 
-**In money (exploratory, done after the test).** Spread 100,000 pounds over the perimeter at [Rochdale AFC's published prices](https://rochdaleafc.co.uk/perimeter-advertising-boards/) and about 65,000 goes behind the goals. Split by main-camera exposure, it is about 29,000. Against [Nielsen's 2020 zone estimates](https://www.sportspro.com/news/premier-league-sponsorship-value-stadium-wraps-behind-closed-doors/) about 14,000 would move. Details and assumptions are in [FOLLOWUP.md](FOLLOWUP.md).
+**In money (exploratory, done after the test).** Spread 100,000 pounds over the perimeter at [Rochdale AFC's published prices](https://rochdaleafc.co.uk/perimeter-advertising-boards/) and about 65,000 goes behind the goals. Split by main-camera exposure, it is about 29,000. Against [Nielsen's 2020 zone estimates](https://www.sportspro.com/news/premier-league-sponsorship-value-stadium-wraps-behind-closed-doors/) about 14,000 would move. The Rochdale page is undated and mentions a Channel 5 show that ended in 2018, so its prices may be old. Details and assumptions are in [FOLLOWUP.md](FOLLOWUP.md).
 
 ## Limits
 
 - **Main camera only.** Replays, close-ups and cutaways are 31% to 44% of frames and are not measured. A [published count of all cameras](https://doi.org/10.1371/journal.pone.0223662) at one stadium found a softer sideline-to-goal gap, 1.5 against 2.8 here, and a softer far-to-near gap, about 2.0 against 4.1.
 - **One league.** 20 A-League Men matches at nine stadiums.
-- **Board positions are assumed:** 4 m behind the lines, 0.9 m tall. No stadium was surveyed.
+- **Board positions are assumed:** 4 m behind the lines, 0.9 m tall. No stadium was surveyed. The distance changes the size of the gap: counted straight from the picture corners, the far half gets 3.1 times the near half with boards on the goal line, 3.5 at 2 m, 3.9 at 4 m and 5.0 at 8 m.
 - **Players standing in front of a board are ignored.**
 - **This does not show that a club's price is wrong.** Clubs also price for the crowd, for replays and for scarcity.
 
@@ -71,6 +73,7 @@ pip install -e .[test]
 pytest
 python -m touchline fetch            # streams about 1.3 GB, keeps about 55 MB
 python -m touchline explore          # the 14 exploration matches
+python -m touchline audit            # the check before release (needs the six test matches in data/)
 python site/generator/build.py       # rebuild the page from the result files
 ```
 

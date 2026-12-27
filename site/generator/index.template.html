@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Touchline: what a pitch-side board gets on the main TV camera</title>
-<meta name="description" content="Behind-goal boards are two products sold as one. The half far from the camera got {{ratio}} times the main-camera airtime of the near half in six sealed matches.">
+<meta name="description" content="On the main TV camera, the far half of the boards behind the goal got {{ratio}} times the airtime of the near half in six sealed matches. Replays are not counted.">
 <meta name="theme-color" content="#12683f">
 <link rel="canonical" href="https://fishman2341.github.io/touchline/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Touchline">
 <meta property="og:url" content="https://fishman2341.github.io/touchline/">
-<meta property="og:title" content="Boards behind the goal are two products sold as one">
-<meta property="og:description" content="The half far from the TV camera got {{ratio}} times the main-camera airtime of the near half. Drag a board around the pitch and see what it gets.">
+<meta property="og:title" content="One price behind the goal covers two very different boards">
+<meta property="og:description" content="On the main TV camera, the far half got {{ratio}} times the airtime of the near half. Drag a board around the pitch and see what it gets.">
 <meta property="og:image" content="https://fishman2341.github.io/touchline/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
@@ -36,8 +36,8 @@
 <section class="pitch first" aria-labelledby="h1">
   <div class="wrap">
     <div class="open">
-      <h1 id="h1">Boards behind the goal are two products sold as one</h1>
-      <p>On the main TV camera, the far half of those boards got {{ratio}} times the airtime of the half nearest the camera. Each board below counts its own seconds on screen. Drag the yellow one around the pitch to price it.</p>
+      <h1 id="h1">One price behind the goal covers two very different boards</h1>
+      <p>On the main TV camera, the far half of those boards got {{ratio}} times the airtime of the half nearest the camera. Replays and close-ups are not counted. Each board below adds up its own seconds on screen. Drag the yellow one around the pitch to price it.</p>
     </div>
     <p class="nojs">The playable clip could not load here. It needs JavaScript. Everything below works without it.</p>
     <div id="stage">
@@ -86,13 +86,13 @@
 </section>
 
 <section id="result">
-  <div class="hoarding"><div class="wrap"><h2>The far half got {{ratio}} times the airtime</h2></div></div>
+  <div class="hoarding"><div class="wrap"><h2>The far half got {{ratio}} times the main-camera airtime</h2></div></div>
   <div class="wrap two">
     <div class="words">
       <p>Airtime is the number of seconds a board spends in the picture of the main camera, the one high on the side of the stadium that follows play. We measured it in six matches that stayed unopened until the method was fixed.</p>
-      <p>The average was {{ratio}} times, with a 95% interval of {{ratio_lo}} to {{ratio_hi}}. No single match fell below {{ratio_min}}.</p>
-      <p>The view explains it. The camera looks across the pitch, so the near end of each goal line is almost always below the bottom of the picture.</p>
-      <p>Take a 6 m board 20 m from the centre of the goal. Of a &pound;100,000 perimeter, it earns &pound;{{far_price}} on the far side and &pound;{{near_price}} on the near side when the money follows main-camera exposure, which is time on screen and size in the picture combined. One price behind the goal charges &pound;{{one_price}} for either.</p>
+      <p>The average was {{ratio}} times, with a 95% interval of {{ratio_lo}} to {{ratio_hi}}. The lowest match was {{ratio_min}} times.</p>
+      <p>The view explains it. The camera takes in a narrow strip of grass close to it and a wide one across the pitch, so the near end of each goal line is usually outside the picture.</p>
+      <p>Take a 6 m board 20 m from the centre of the goal, and &pound;100,000 to spread over the whole perimeter. If the money follows main-camera exposure, which is time on screen and size in the picture combined, that board gets &pound;{{far_price}} on the far side and &pound;{{near_price}} on the near side. Rochdale AFC&rsquo;s price list has one rate behind the goal, which gives it &pound;{{one_price}} on either side.</p>
     </div>
     <figure><figcaption><h3>Behind the goal, metre by metre</h3><p>Average of both ends, {{matches}} matches</p></figcaption>{{chart_profile}}</figure>
   </div>
@@ -100,6 +100,7 @@
     <figure><figcaption><h3>Far half compared with near half, each test match</h3></figcaption>{{chart_ratios}}</figure>
     <div class="words">
       <p>Before the six matches were downloaded, the pass mark was written down: the low end of the interval had to be above 3 times. It was {{ratio_lo}}.</p>
+      <p>A check before release found a mismatch. The rule said halves, but the frozen code left out the nine metres around the goal. That version gives {{code_ratio}} times ({{code_lo}} to {{code_hi}}). This page uses full halves, as the rule was written, and passes either way.</p>
       <p>If a sponsor is paying for main-camera airtime, the two halves need two prices.</p>
     </div>
   </div>
@@ -109,7 +110,7 @@
   <div class="hoarding"><div class="wrap"><h2>The map beat a zone price list in {{wins}}&nbsp;of&nbsp;{{n}} unseen matches</h2><p class="ad" aria-hidden="true"><b data-brand>Your brand</b><span data-yours="share"></span></p></div></div>
   <div class="wrap">
     <div class="cols">
-      <p>The map is the average exposure of each metre of board over {{trained}} other matches. The rival is a standard price list with six zones and one price per metre in each.</p>
+      <p>The map is the average exposure of each metre of board over {{trained}} other matches. The rival is a price list with six zones and one price per metre in each, fitted on the same matches.</p>
       <p>To score them, spread a budget the way each one says, then compare it with what the match showed. The share of money on the wrong metres was {{err_map}}% for the map and {{err_six}}% for the price list. The gain is {{gain}} points (95% interval {{gain_lo}} to {{gain_hi}}).</p>
       <p><strong>That gain is small.</strong> Most of the value comes from one simple change. Giving the boards behind the goals three prices in place of one cuts the misplaced money from {{err_four1}}% to {{err_six1}}%.</p>
     </div>
@@ -122,12 +123,12 @@
   <div class="wrap two wide">
     <div class="words">
       <p><a href="https://rochdaleafc.co.uk/perimeter-advertising-boards/">Rochdale AFC</a> publishes what it charges for a 20 ft board per season: &pound;{{roch_goal_price}} behind the goal, &pound;{{roch_arc_price}} on the TV arc and &pound;{{roch_corner_price}} at the corners. Spread &pound;100,000 over {{metres}} m of boards at those rates and about &pound;{{roch_goal}} lands behind the goals. Split by main-camera exposure, it is about &pound;{{map_goal}}.</p>
-      <p>Nielsen, a media research firm, put per-match values on Premier League board zones in 2020, <a href="https://www.sportspro.com/news/premier-league-sponsorship-value-stadium-wraps-behind-closed-doors/">reported by SportsPro</a>. Those are closer. About &pound;{{niel_move}} would move.</p>
+      <p>Nielsen, a media research firm, put per-match values on Premier League board zones in 2020, <a href="https://www.sportspro.com/news/premier-league-sponsorship-value-stadium-wraps-behind-closed-doors/">reported by SportsPro</a>. They also give the area behind the goal one figure. Those estimates are closer to exposure: about &pound;{{niel_move}} would move.</p>
       <p>This part is exploratory. We worked it out after the test, using all {{matches}} matches.</p>
       <p>It does not show that a price is wrong. A club may charge more behind the goal for the crowd, for replays or because boards there are scarce, and none of that is measured here.</p>
     </div>
     <div class="cardbox">{{rate_card}}
-    <p class="small">Rochdale's page is undated and does not say where the TV arc ends. We read it as the far side up to the corners. If it means halfway only, &pound;{{alt_move}} would move. Nielsen's zones were assumed to be equal in length, at the middle of each published range, with its corner figure used for the wings.</p></div>
+    <p class="small">Rochdale's page is undated. It mentions Channel 5's Football League show, which ended in 2018, so the prices may be old. It does not say where the TV arc ends. We read it as the far side up to the corners. If it means halfway only, &pound;{{alt_move}} would move. Nielsen's zones were assumed to be equal in length, at the middle of each published range, with its corner figure used for the wings.</p></div>
   </div>
 </section>
 
@@ -141,7 +142,7 @@
     <dl class="gaps">
       <div><dt>Other cameras soften the pattern</dt><dd>A <a href="https://doi.org/10.1371/journal.pone.0223662">published count of every camera</a> at one stadium found sideline boards got {{pub_side}} times the exposure of goal boards. Our method gives {{our_side}} for that layout. For the far and near halves behind the goal, the count found about {{pub_far}} and ours gives {{our_far}}.</dd></div>
       <div><dt>One league, {{matches}} matches</dt><dd>All are from Australia's A-League Men, at {{stadiums}} stadiums. Other leagues place and move their cameras differently.</dd></div>
-      <div><dt>Board positions are assumed</dt><dd>We put them {{offset}} m behind the lines and {{height}} m tall. The far and near gap also held at {{offsets}} m, but no stadium was measured. In the TV picture at the top we draw them twice as tall, so the numbers are readable. Boards on the camera's own side face away and are left out.</dd></div>
+      <div><dt>Board positions are assumed</dt><dd>We put them {{offset}} m behind the lines and {{height}} m tall. The distance changes the size of the far and near gap: counted straight from the corners of the picture, it is {{gap_0}} times with boards on the goal line, {{gap_4}} at 4 m and {{gap_8}} at 8 m. No stadium was measured. In the TV picture at the top we draw them twice as tall, so the numbers are readable. Boards on the camera's own side face away and are left out.</dd></div>
       <div><dt>Players in the way are ignored</dt><dd>A board counts as visible even when a player, a goal post or a substitute stands in front of it.</dd></div>
     </dl>
   </div>
@@ -152,7 +153,7 @@
     <h2>The picture's corners give away the camera's seat</h2>
     <div class="cols">
       <p>SkillCorner's open tracking data lists where the four corners of the TV picture land on the grass, ten times a second. If the camera stays in one seat for a half, those corners fix where the seat is, and where the camera pointed and how far it zoomed in every frame. No video is needed.</p>
-      <p>The seats came out {{seat_near}} to {{seat_far}} m from the centre spot and {{seat_low}} to {{seat_high}} m up. In the six test matches the refitted corners missed the published ones by a median of {{misfit_lo}} to {{misfit_hi}} m. We found no surveyed camera position to check against, and two matches at Kayo Stadium gave heights {{kayo_gap}} m apart, so treat the heights as rough.</p>
+      <p>The seats came out {{seat_near}} to {{seat_far}} m from the centre spot and {{seat_low}} to {{seat_high}} m up. In the six test matches the refitted corners missed the published ones by a median of {{misfit_lo}} to {{misfit_hi}} m. The limit set in advance was 0.25 m. The frozen score counted the two far corners at half weight and just met it. At full weight, Sky Stadium misses it. We found no surveyed camera position to check against, and two matches at Kayo Stadium gave heights {{kayo_gap}} m apart, so treat the heights as rough.</p>
     </div>
     <figure><figcaption><h3>Recovered camera seats, seen from the side at true scale</h3></figcaption>{{chart_seats}}</figure>
     <div class="try">
@@ -177,6 +178,11 @@
 <!-- typed: 6 m board 20 m from the centre -->
 <!-- typed: Share image, 1200 by 627 -->
 <!-- typed: 95% -->
+<!-- typed: Channel 5 -->
+<!-- typed: ended in 2018 -->
+<!-- typed: at 4 m -->
+<!-- typed: at 8 m -->
+<!-- typed: 0.25 m -->
 <!-- typed: above 3 times -->
 <!-- typed: in 2020 -->
 <!-- typed: 1× -->

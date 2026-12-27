@@ -20,7 +20,9 @@ import numpy as np                                    # noqa: E402
 from touchline import boards, followup, price          # noqa: E402
 
 load = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
-SEALED, FOLLOW = load("results/sealed.json"), load("results/followup.json")
+SEALED, FOLLOW, AUDIT = load("results/sealed.json"), load("results/followup.json"), load("results/audit.json")
+HALVES = AUDIT["halves"]          # far half over near half; the frozen code's own figure is SEALED["far_near_ratio"]
+for _q, _r in zip(SEALED["matches"], HALVES["per_match"]): _q["halves"] = _r
 EXPO, CAMS, CLIP = load("web/exposure.json"), load("web/cameras.json"), load("web/segment.json")
 LEDGER = (ROOT / "RESEARCH_LEDGER.md").read_text(encoding="utf-8")
 INK, SOFT, HAIR, GREEN, GREY = "ink", "soft", "hair", "map", "list"
@@ -97,7 +99,7 @@ def profile(w):
     bw = (w - l - r) / 67
     for v, m in zip(Y, GOAL):
         where = "level with the centre of the goal" if v == 0 else f"{abs(v):.0f} m from the goal's centre, {'far side' if v > 0 else 'camera side'}"
-        s.rect(x(v - .5) + .75, y(m), bw - 1.5, y(0) - y(m), GREEN if v > 4 else GREY if v < -4 else "mid", f"{m:.1f} min, {where}")
+        s.rect(x(v - .5) + .75, y(m), bw - 1.5, y(0) - y(m), GREEN if v > 0 else GREY if v < 0 else "mid", f"{m:.1f} min, {where}")
     s.rect(x(-3.66), h - b + 5, x(3.66) - x(-3.66), 5, "goal")
     s.text(x(0), h - b + 26, "Goal", "middle")
     s.text(x(-33.5), h - b + 26, "Near half", c=INK); s.text(x(-33.5), h - b + 45, "camera side")
@@ -107,7 +109,7 @@ def profile(w):
 
 def ratios(w):
     m = SEALED["matches"]
-    mean, lo, hi = SEALED["far_near_ratio"]["geomean_lo_hi"]
+    mean, lo, hi = HALVES["geomean_lo_hi"]
     row, top, l = 32, 48, 158
     h = top + row * 7 + 34
     s = Svg(w, h, f"Far half over near half airtime in six sealed matches. Average {mean}, 95% interval {lo} to {hi}. Every match is above the mark of 3.")
@@ -122,7 +124,7 @@ def ratios(w):
         seen[q["venue"]] = seen.get(q["venue"], 0) + 1
         n = q["venue"].replace("Melbourne Rectangular Stadium", "Melbourne Rect.").replace(" Stadium", "")
         n += f", match {seen[q['venue']]}" if sum(p["venue"] == q["venue"] for p in m) > 1 else ""
-        s.text(0, yy + 4.5, n); s.dot(x(q["far_near"]), yy, GREEN, f"{q['far_near']:.2f} times, {q['venue']}")
+        s.text(0, yy + 4.5, n); s.dot(x(q["halves"]), yy, GREEN, f"{q['halves']:.2f} times, {q['venue']}")
     yy = top + row * 6 + 12
     s.text(0, yy + 4.5, "Average, 95% interval", c=INK)
     s.rect(x(lo), yy - 5, x(hi) - x(lo), 10, "band", f"95% interval {lo} to {hi}"); s.rect(x(mean) - 1.5, yy - 9, 3, 18, GREEN, f"Average {mean}")
@@ -271,7 +273,6 @@ def values():
     cov = [q["covered"] for q in SEALED["matches"]]
     sky = next(q for q in SEALED["matches"] if q["venue"] == "Sky Stadium")
     pub = re.search(r"far/near gap is about (\d+\.\d+) against (\d+\.\d+) for ours on that layout, and sideline/goal (\d+\.\d+) against (\d+\.\d+)", LEDGER).groups()
-    offs = re.search(r"Holds for board offsets of (.+?) m\.", LEDGER).group(1)
     S = seats()
     kayo = [q[2] for q in S if q[0] == "Kayo Stadium"]
     k = lambda v: num(round(v, -3))
@@ -282,21 +283,22 @@ def values():
     with contextlib.redirect_stdout(buf):
         price.main(["--side", "right", "--at", "20", "--length", "6"])
     v = dict(
-        ratio=num(r["geomean_lo_hi"][0], 2), ratio_lo=num(r["geomean_lo_hi"][1], 2), ratio_hi=num(r["geomean_lo_hi"][2], 2), ratio_min=num(min(r["per_match"]), 1), ratio_max=num(max(r["per_match"]), 1),
+        **{n: num(v, 1) for n, v in zip(("ratio", "ratio_lo", "ratio_hi"), HALVES["geomean_lo_hi"])}, ratio_min=num(min(HALVES["per_match"]), 1),
+        **{n: num(v, 2) for n, v in zip(("code_ratio", "code_lo", "code_hi"), r["geomean_lo_hi"])}, **{f"gap_{o}": num(AUDIT["without_camera_model"][f"{o} m"]["halves"][0], 1) for o in (0, 4, 8)},
         err_map=num(m["learned_map"], 2), err_six=num(m["zone6"], 2), err_four1=num(m["zone4"], 1), err_six1=num(m["zone6"], 1), wins=g["learned_map"]["wins"], n=g["learned_map"]["n"],
         gain=mp["mean"], gain_lo=mp["lo"], gain_hi=mp["hi"], st_gain=st["mean"], st_lo=st["lo"], st_hi=st["hi"], sky_model=num(sky["error"]["stadium"], 1), sky_list=num(sky["error"]["zone6"], 1),
         roch_goal=k(goal(roch["split"])), map_goal=k(goal(b["exposure_map"])), niel_move=k(niel["moved"]), alt_move=num(round(alt["moved"], -2)), roch_move=num(round(roch["moved"], -2)), metres=sum(b["metres"].values()),
-        unseen_lo=round(100 * (1 - max(cov))), unseen_hi=round(100 * (1 - min(cov))), pub_side=pub[2], our_side=pub[3], pub_far=pub[0], our_far=pub[1], offsets=offs.replace(" and ", " and "),
+        unseen_lo=round(100 * (1 - max(cov))), unseen_hi=round(100 * (1 - min(cov))), pub_side=pub[2], our_side=pub[3], pub_far=pub[0], our_far=pub[1],
         matches=sum(len(d["matches"]) for d in CAMS["venues"].values()), stadiums=len(CAMS["venues"]), trained=sum(not q["sealed"] for d in CAMS["venues"].values() for q in d["matches"]),
         kayo_gap=round(max(kayo) - min(kayo)), seat_near=round(min(q[1] for q in S)), seat_far=round(max(q[1] for q in S)), seat_low=round(min(q[2] for q in S)), seat_high=round(max(q[2] for q in S)),
-        misfit_lo=num(min(SEALED["misfit_median_m"]), 2), misfit_hi=num(max(SEALED["misfit_median_m"]), 2), offset=f"{boards.OFFSET:g}", height=f"{boards.HEIGHT:g}",
+        misfit_lo=num(min(AUDIT["misfit_median_full_weight_m"]), 2), misfit_hi=num(max(AUDIT["misfit_median_full_weight_m"]), 2), offset=f"{boards.OFFSET:g}", height=f"{boards.HEIGHT:g}",
         clip_seconds=round(len(CLIP["pose"]) / CLIP["fps"]), roch_goal_price=num(followup.ROCHDALE["behind_goal"]), roch_arc_price=num(followup.ROCHDALE["tv_arc"]), roch_corner_price=num(followup.ROCHDALE["corner"]),
         niel_half=num(followup.NIELSEN["halfway"]), niel_corner=num(followup.NIELSEN["corner"]), niel_goal=num(followup.NIELSEN["behind_goal"]),
         far_price=num(far["map"]), near_price=num(near["map"]), one_price=num(far["rochdale"]), cli=esc(buf.getvalue().strip()))
     mt = lambda q: q["venue"]
     v.update(
         chart_profile=both(profile, 800, 350) + table(["Metres from the goal's centre", "Minutes per match"], [(f"{abs(a):.0f} m, {'far' if a > 0 else 'camera'} side" if a else "Centre", f"{GOAL[list(Y).index(a)]:.1f}") for a in range(-32, 33, 8)], "Main-camera minutes behind the goal"),
-        chart_ratios=both(ratios, 780, 350) + table(["Match", "Far half over near half"], [(mt(q), f"{q['far_near']:.2f}") for q in SEALED["matches"]], "Far over near airtime by match"),
+        chart_ratios=both(ratios, 780, 350) + table(["Match", "Far half over near half"], [(mt(q), f"{q['halves']:.2f}") for q in SEALED["matches"]], "Far over near airtime by match"),
         chart_ladder=both(ladder, 1360, 350, 780) + table(["Match"] + [n for _, n, _ in PLANS], [(mt(q), *[f"{q['error'][k]:.1f}%" for k, _, _ in PLANS]) for q in SEALED["matches"]] + [("Average", *[f"{m[k]:.1f}%" for k, _, _ in PLANS])], "Budget on the wrong metres by match"),
         chart_gains=both(gains, 640, 350), chart_coverage=both(coverage, 640, 350), rate_card=rate_card(),
         chart_seats=both(elevation, 1360, 350, 780) + table(["Stadium", "Distance from centre spot", "Height"], [(a, f"{d:.0f} m", f"{z:.0f} m") for a, d, z, _ in S], "Recovered camera seats"))

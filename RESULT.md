@@ -29,3 +29,13 @@ Intervals are 95% Student t, n = 6. Other forecasts: flat 27.3%, 4 zones 10.7%, 
 Over the five stadiums, not the six matches, the map's gain is 0.82 points (0.47 to 1.16).
 
 Everything here is main-camera airtime. The camera was recovered in 56% to 69% of frames; the rest (replays, close-ups, cutaways) is not measured.
+
+## Check before release
+Added after the test by a separate review. Everything above is as first written, and `results/sealed.json` is unchanged. New numbers: `results/audit.json`, from `python -m touchline audit`.
+
+- **Mark 3 was scored on less than halves.** The pre-registration says "far half over camera-side half". The frozen code compared only the metres more than 4 m from the goal's centre, so it left out nine metres around the goal. With full halves the ratio is **3.79 (3.31 to 4.34)**, per match 3.2 to 4.6. It still passes. The site and README use this figure.
+- **Mark 4 used a softer misfit than it sounds.** The frozen code counts the two far corners at half weight. At full weight the medians are 0.09 to 0.33 m, and Sky Stadium (0.33 m) would miss the 0.25 m limit.
+- **The gap does not depend on the camera recovery.** Testing whether each spot lies inside the four published corners, with no camera model, gives 3.92 (3.27 to 4.71) for full halves.
+- **It does depend on where the boards stand.** By the same count it is 3.15 (2.78 to 3.57) on the goal line, 3.50 (3.02 to 4.05) at 2 m and 4.98 (3.74 to 6.65) at 8 m.
+- **Kayo Stadium is the least certain.** In match 1874553 the corner count gives the far end of the goal line about 1.7 times the seconds that the camera model gives.
+- **The map's gain was recomputed** with a separately written camera recovery: 0.87 points (0.54 to 1.21), against 0.86 above.

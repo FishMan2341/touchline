@@ -1,0 +1,108 @@
+{
+ "note": "Computed after the sealed test, on the same six matches. results/sealed.json is unchanged.",
+ "matches": [
+  1874553,
+  1925299,
+  1996436,
+  2011166,
+  2013725,
+  2017461
+ ],
+ "halves": {
+  "geomean_lo_hi": [
+   3.79,
+   3.31,
+   4.34
+  ],
+  "per_match": [
+   3.83,
+   4.11,
+   4.6,
+   3.67,
+   3.53,
+   3.17
+  ]
+ },
+ "without_camera_model": {
+  "0 m": {
+   "halves": [
+    3.15,
+    2.78,
+    3.57
+   ],
+   "without_middle_nine_metres": [
+    3.86,
+    3.29,
+    4.53
+   ]
+  },
+  "2 m": {
+   "halves": [
+    3.5,
+    3.02,
+    4.05
+   ],
+   "without_middle_nine_metres": [
+    4.4,
+    3.65,
+    5.31
+   ]
+  },
+  "3 m": {
+   "halves": [
+    3.7,
+    3.15,
+    4.36
+   ],
+   "without_middle_nine_metres": [
+    4.71,
+    3.82,
+    5.8
+   ]
+  },
+  "4 m": {
+   "halves": [
+    3.92,
+    3.27,
+    4.71
+   ],
+   "without_middle_nine_metres": [
+    5.04,
+    3.99,
+    6.36
+   ]
+  },
+  "6 m": {
+   "halves": [
+    4.41,
+    3.5,
+    5.57
+   ],
+   "without_middle_nine_metres": [
+    5.77,
+    4.32,
+    7.71
+   ]
+  },
+  "8 m": {
+   "halves": [
+    4.98,
+    3.74,
+    6.65
+   ],
+   "without_middle_nine_metres": [
+    6.57,
+    4.65,
+    9.26
+   ]
+  }
+ },
+ "misfit_median_full_weight_m": [
+  0.129,
+  0.134,
+  0.092,
+  0.333,
+  0.199,
+  0.112
+ ]
+}

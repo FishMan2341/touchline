@@ -186,7 +186,7 @@ export function settle(at, length, dir = 0) {
 function describe(at) {
   if (at >= 67 && at < 172) { const m = at - 119; return m === 0 ? "Far touchline, at halfway" : `Far touchline, ${Math.abs(m)} m ${m < 0 ? "left" : "right"} of halfway`; }
   const right = at >= 172, m = right ? 205 - at : at - 33;
-  return `Behind the ${right ? "right" : "left"} goal, ` + (m === 0 ? "level with its centre" : `${Math.abs(m)} m from its centre, ${m > 0 ? "far from" : "near"} the camera`);
+  return `Behind the ${right ? "right" : "left"} goal, ` + (m === 0 ? "level with its centre" : `${Math.abs(m)} m toward the ${m > 0 ? "far" : "near"} side`);
 }
 
 async function main() {

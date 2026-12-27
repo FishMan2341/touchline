@@ -65,6 +65,17 @@ def test_misplaced_budget_and_tariff():
     assert len(np.unique(t.round(12))) == 6 and np.isclose(t.sum(), 1)
 
 
+def test_corner_count_agrees_with_the_camera_model():
+    from touchline import audit
+    pose = scene(400)
+    quads = camera.corners(pose, SEAT).reshape(-1, 4, 2)
+    S = boards.segments()
+    flat = audit.inside(quads, S.mean(1)[105:]).sum(0)
+    on, _ = boards.exposure(pose, SEAT, S, height=1e-6)
+    assert abs(flat.sum() / on[:, 105:].sum() - 1) < .02
+    assert audit.halves(np.where(audit.Y > 0, 3., 1.)) == 3
+
+
 def test_interval_is_student_t():
     m, lo, hi = score.interval([1, 2, 3])
     assert m == 2 and np.isclose(hi - m, 4.3027 / np.sqrt(3), atol=1e-3)

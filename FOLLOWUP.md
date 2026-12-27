@@ -45,7 +45,7 @@ An illustrative 100,000 is spread over every camera-facing metre: 105 m on the f
 Within the behind-goal money, the map gives 19,500 to the half far from the camera and 9,200 to the camera side. The price lists do not separate them.
 
 Sources:
-- [Rochdale AFC](https://rochdaleafc.co.uk/perimeter-advertising-boards/), per 20 ft board per season plus VAT: behind goal 2,000, TV arc 1,500, corner 1,200, perimeter 1,000. Undated, and the page gives the goal board as "202ft", probably a typo.
+- [Rochdale AFC](https://rochdaleafc.co.uk/perimeter-advertising-boards/), per 20 ft board per season plus VAT: behind goal 2,000, TV arc 1,500, corner 1,200, perimeter 1,000. Undated. The page mentions Channel 5's Football League show, which ended in 2018, so the prices may be old. It gives the goal board as "202ft", probably a typo.
 - [Nielsen, reported by SportsPro](https://www.sportspro.com/news/premier-league-sponsorship-value-stadium-wraps-behind-closed-doors/), 2020, per match: halfway 200,000 to 600,000, corners 100,000 to 300,000, behind goal 70,000 to 200,000. Zone lengths are not given; equal lengths were assumed, and the corner figure was used for the wings.
 - [Warrington Town](https://warringtontownfc.co.uk/posts/sponsorship-available-for-202526-season/1832), 2025/26, also charges more per foot behind the goals: 750 for 8 ft against 1,000 for 16 ft on the main stand. Not used in the table.
 
