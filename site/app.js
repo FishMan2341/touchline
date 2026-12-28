@@ -190,7 +190,7 @@ function describe(at) {
 }
 
 async function main() {
-  const D = await (await fetch("data.json")).json(), scene = makeScene(D);
+  const D = await (await fetch(new URL("data.json", import.meta.url))).json(), scene = makeScene(D);
   await Promise.all([document.fonts.load('800 40px "Archivo Wide"'), document.fonts.load("500 12px Archivo")]).catch(() => 0);
   const tvc = $("#tv"), pc = $("#plan"), handle = $("#handle"), play = $("#play-toggle"), scrub = $("#scrub"), pos = $("#position"), len = $("#length"), name = $("#brand");
   const st = { t: calm.matches ? 58 : 27, playing: false, speed: 3, average: false, brand: { at: 185, length: 6, name: "YOUR BRAND" } };

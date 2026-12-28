@@ -212,3 +212,4 @@ footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px 72px}
 @media (max-width:380px){.card th,.card td{padding-left:6px;font-size:13px}.card .sum>*{font-size:13px;letter-spacing:-.04em}.card .sum th,.card thead th,.card tfoot td,.card tfoot th{font-size:12px}.card small{font-size:12px}.top nav a{padding:10px 6px}.gets{gap:12px}.gets b{font-size:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media (forced-colors:active){.map,.list,.mid,.seat{forced-color-adjust:none}}
+.open .intro{grid-column:1/-1;max-width:none;font-size:15px;order:3}

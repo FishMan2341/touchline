@@ -1,0 +1,85 @@
+/* The short page. One idea to a screen. The line sits on an ad board under the photo, and yellow always means an ad.
+   The full page (details/) uses style.css. */
+@font-face{font-family:"Archivo Wide";src:url(fonts/archivo-wide.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--pitch:#12683f;--ink:#0c1411;--brand:#ffd400;--wide:"Archivo Wide","Arial Black",sans-serif;--text:Archivo,Arial,sans-serif;--gut:clamp(20px,5vw,96px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--ink);font:400 clamp(20px,1.85vw,32px)/1.4 var(--text)}
+h1,h2,p{margin:0}
+h1,h2,.time{font-family:var(--wide);font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,5.4vw,92px)}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:.06em}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.wrap{width:min(100%,1720px);margin-inline:auto;padding-inline:var(--gut)}
+.lead{max-width:30em;margin-top:clamp(18px,2.8vh,32px);text-wrap:pretty}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:500px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--ink)}
+.hero picture{flex:1;min-height:0}
+.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.name{position:absolute;z-index:2;top:0;padding:clamp(14px,2.2vh,24px) .7em .6em;background:var(--brand);left:max(var(--gut),(100% - 1720px)/2 + var(--gut));color:var(--ink);font:800 clamp(20px,1.6vw,28px)/1.1 var(--wide);letter-spacing:-.02em}
+.board{background:var(--brand)}
+.hero .board{position:relative;z-index:1;border-top:6px solid var(--ink);padding-block:clamp(20px,3.4vh,40px) clamp(10px,1.8vh,20px)}
+h1{font-size:clamp(34px,4.7vw,90px)}
+h1 b{font:inherit;white-space:nowrap}
+.cue{display:inline-block;margin-top:clamp(6px,1.2vh,14px);padding:10px 0;font-size:17px;font-weight:600;line-height:1.4;text-decoration:none}
+.cue::after{content:"";display:inline-block;width:9px;height:9px;margin-left:10px;border:solid;border-width:0 2px 2px 0;transform:translateY(-4px) rotate(45deg)}
+.cue:hover{text-decoration:underline}
+
+section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:clamp(56px,9vh,112px)}
+.grass{background:var(--pitch);color:#fff}
+.white{background:#fff}
+.dark{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center}
+svg{display:block;width:100%;font:600 4.4px var(--text);fill:#fff}
+.lines,.net,.rays{fill:none;stroke:#fff;stroke-width:.45}
+.net{stroke-width:.9}
+.rays{stroke-width:.3;stroke-dasharray:1.4 1.2}
+.seen{fill:rgb(255 255 255/.24)}
+.view{max-height:82vh}
+.lit{fill:var(--brand)}
+.out{fill:var(--ink)}
+
+.huge{font-size:clamp(64px,13.4vw,236px);line-height:.9;letter-spacing:-.05em;margin-left:-.03em}
+.bars{margin-top:clamp(30px,5.5vh,64px);font-weight:700}
+.bars i{display:block;height:clamp(48px,10vh,104px);margin:8px 0 clamp(16px,2.6vh,28px);background:var(--brand);border:3px solid var(--ink)}
+
+.screens{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(8px,1vw,18px);margin-block:clamp(32px,7vh,80px) clamp(28px,5vh,56px)}
+.screens i{aspect-ratio:16/10;background:var(--pitch);border:3px solid #fff}
+.screens .gone{background:none;border:3px dashed #8a9590}
+
+#play .two{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+html:not(.js) #play{display:none}
+.time{font-size:clamp(76px,10.4vw,190px);line-height:.95;letter-spacing:-.05em;margin-top:clamp(16px,5vh,56px);color:var(--brand);white-space:nowrap}
+.time+.lead{margin-top:6px}
+#field{cursor:pointer;max-height:80vh;overflow:visible;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#ad{cursor:grab;touch-action:none;outline:0}
+#ad circle{fill:rgb(255 212 0/.16)}
+#ad:hover circle{fill:rgb(255 212 0/.3)}
+#ad rect{fill:var(--brand)}
+#ad path{fill:none;stroke:var(--brand);stroke-width:1.1}
+#ad.held{cursor:grabbing}
+#ad:focus-visible circle{stroke:#fff;stroke-width:.9}
+
+.tags{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin-block:clamp(32px,7vh,80px) clamp(16px,3vh,32px);border-bottom:6px solid var(--pitch)}
+.tags b{background:var(--brand);font:800 clamp(25px,6vw,104px)/1 var(--wide);letter-spacing:-.03em;text-align:center;padding:clamp(18px,4vh,44px) 4px}
+.tags i{width:clamp(96px,24vw,400px);aspect-ratio:3/1.25;margin-inline:clamp(8px,1.6vw,28px);border:clamp(4px,.5vw,8px) solid var(--ink);border-bottom:0;background:repeating-linear-gradient(90deg,#d5dbd8 0 1px,transparent 1px 12px),repeating-linear-gradient(#d5dbd8 0 1px,transparent 1px 12px)}
+
+.last{min-height:70vh;min-height:70svh}
+.last a:hover{text-decoration-thickness:.1em}
+footer{background:var(--ink);color:#d3dbd7;font-size:clamp(17px,1.1vw,21px);padding-block:34px 44px}
+footer p+p{margin-top:8px}
+footer a{padding-block:6px}
+
+@media (orientation:portrait){
+.hero img{object-position:50% 57%}
+#field{font-size:5.6px}
+h1{font-size:clamp(34px,8.9vw,84px)}
+}
+@media (max-width:900px) and (orientation:portrait){
+.two,#play .two{grid-template-columns:minmax(0,1fr);gap:clamp(20px,3.6vh,40px)}
+.view{max-height:56vh}
+.screens{grid-template-columns:repeat(5,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (forced-colors:active){.bars i,.screens i,.tags b,#ad,.lit,.out{forced-color-adjust:none}}

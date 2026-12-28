@@ -1,8 +1,8 @@
-"""Build site/index.html and site/data.json from the result files.
+"""Build site/index.html (the short page), site/details/index.html (the full page) and site/data.json from the result files.
 
     python site/generator/build.py
 
-Every number on the page is a {{name}} in index.template.html, filled here from results/*.json, web/*.json
+Every number on both pages is a {{name}} in a template, filled here and in front.py from results/*.json, web/*.json
 or a published figure quoted in RESEARCH_LEDGER.md. share.png is a 1200 by 627 screenshot of share.html. An unknown name, or a number typed by hand, stops the build.
 """
 import html
@@ -15,9 +15,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE, ROOT = HERE.parent, HERE.parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(HERE)]
 import numpy as np                                    # noqa: E402
 from touchline import boards, followup, price          # noqa: E402
+import front                                          # noqa: E402
 
 load = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
 SEALED, FOLLOW, AUDIT = load("results/sealed.json"), load("results/followup.json"), load("results/audit.json")
@@ -320,10 +321,16 @@ def fill(template, v):
     return "".join(p if i % 2 else re.sub(r"(?<=[\d.]) (?=(m|ft|points)\b(?![^<]*\">))", "&nbsp;", p) for i, p in enumerate(parts))
 
 
-if __name__ == "__main__":
+def pages():
+    """Every page the build writes, as {path: text}."""
     V = values()
-    for src, dst in (("index.template.html", SITE / "index.html"), ("share.template.html", HERE / "share.html")):
-        dst.write_text(fill((HERE / src).read_text(encoding="utf-8"), V), encoding="utf-8", newline="\n")
-    (SITE / "data.json").write_text(json.dumps(clip(), separators=(",", ":")), encoding="utf-8", newline="\n")
-    for f in ("index.html", "data.json"):
-        print(f, (SITE / f).stat().st_size)
+    F = front.values(sys.modules[__name__], V)
+    read = lambda n: (HERE / n).read_text(encoding="utf-8")
+    return {SITE / "index.html": fill(read("index.template.html"), F), SITE / "details/index.html": fill(read("details.template.html"), V), HERE / "share.html": fill(read("share.template.html"), F),
+            SITE / "data.json": json.dumps(clip(), separators=(",", ":"))}
+
+
+if __name__ == "__main__":
+    for path, text in pages().items():
+        path.write_text(text, encoding="utf-8", newline="\n")
+        print(path.relative_to(SITE).as_posix(), path.stat().st_size)

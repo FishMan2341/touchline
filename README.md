@@ -1,12 +1,22 @@
 # Touchline
 
-**One price behind the goal covers two very different boards.** On the main TV camera, in six matches kept sealed for the test, the half far from the camera got 3.8 times the airtime of the near half (95% interval 3.3 to 4.3). Replays and close-ups are not counted. The one club price list used here (Rochdale AFC) and Nielsen's 2020 estimates each put a single figure on the whole area behind the goal.
+**Same goal. Far-side ads got almost 4 times the airtime.**
 
-![The TV picture redrawn from the recovered camera. Each board shows the seconds it has spent on screen, from 24 at the far end of the goal line to 10 nearer the camera.](site/share.png)
+![An empty soccer stadium with a row of blank ad boards behind the goal. The words under it say: Same goal. Far-side ads got almost 4 times the airtime.](site/share.png)
+
+Ads stand all around a soccer field. The main TV camera sits on one side, so it sees more of the far side than the near side. In six matches from Australia's A-League, ads on the far side of the goal were on that camera 3.8 times as long as ads on the near side.
+
+One club's price list, from Rochdale AFC in England, has a single price for both sides. We did not measure Rochdale's matches, and we did not count replays or close-ups, so this does not show that its price is wrong.
+
+**[See the short version](https://fishman2341.github.io/touchline/)** or [all the details](https://fishman2341.github.io/touchline/details/).
+
+## How it works
 
 Open tracking data records where the four corners of the TV picture land on the grass. From those corners this code works out where the camera sat, where it pointed and how far it zoomed, and then how long each metre of board was in the picture. It never looks at video.
 
-**Playable version: https://fishman2341.github.io/touchline/**. The files are in [`site/`](site). To open it locally:
+The 3.8 comes from six matches kept sealed for the test, with a 95% interval of 3.3 to 4.3. Rochdale's list and Nielsen's 2020 estimates each put a single figure on the whole area behind the goal.
+
+The site is in [`site/`](site). To open it locally:
 
 ```
 python -m http.server -d site
@@ -54,7 +64,7 @@ A check before release found the two mismatches in the last two rows. They are w
 
 The map's gain is small. Most of the value comes from splitting the behind-goal boards into three prices, which cuts the misplaced money from 10.7% to 8.0%.
 
-**In money (exploratory, done after the test).** Spread 100,000 pounds over the perimeter at [Rochdale AFC's published prices](https://rochdaleafc.co.uk/perimeter-advertising-boards/) and about 65,000 goes behind the goals. Split by main-camera exposure, it is about 29,000. Against [Nielsen's 2020 zone estimates](https://www.sportspro.com/news/premier-league-sponsorship-value-stadium-wraps-behind-closed-doors/) about 14,000 would move. The Rochdale page is undated and mentions a Channel 5 show that ended in 2018, so its prices may be old. Details and assumptions are in [FOLLOWUP.md](FOLLOWUP.md).
+**In money (exploratory, done after the test).** Spread 100,000 pounds over the perimeter at [Rochdale AFC's published prices](https://rochdaleafc.co.uk/perimeter-advertising-boards/) and about 65,000 goes behind the goals. Split by main-camera exposure, it is about 29,000. The exposure is from A-League matches, not from Rochdale's. Against [Nielsen's 2020 zone estimates](https://www.sportspro.com/news/premier-league-sponsorship-value-stadium-wraps-behind-closed-doors/) about 14,000 would move. The Rochdale page is undated and mentions a Channel 5 show that ended in 2018, so its prices may be old. Details and assumptions are in [FOLLOWUP.md](FOLLOWUP.md).
 
 ## Limits
 
@@ -74,10 +84,10 @@ pytest
 python -m touchline fetch            # streams about 1.3 GB, keeps about 55 MB
 python -m touchline explore          # the 14 exploration matches
 python -m touchline audit            # the check before release (needs the six test matches in data/)
-python site/generator/build.py       # rebuild the page from the result files
+python site/generator/build.py       # rebuild both pages from the result files
 ```
 
-`python -m touchline sealed` refuses to run while `results/sealed.json` exists. Every number on the page is filled in by the generator from `results/`, `web/` and the ledger.
+`python -m touchline sealed` refuses to run while `results/sealed.json` exists. Every number on the short page and the details page is filled in by the generator from `results/`, `web/` and the ledger.
 
 ## Who made it
 
@@ -88,5 +98,7 @@ AI agents did the research and wrote the code.
 Tracking data: [SkillCorner Open Data](https://github.com/SkillCorner/opendata), MIT licence, copyright SkillCorner ([licence text](SKILLCORNER_LICENSE.txt)). Thanks to SkillCorner and PySport for publishing it. The files in `web/` and `site/data.json` are derived from it and hold positions only, with no player names or ids.
 
 Code: [MIT](LICENSE). Typeface on the site: Archivo, [SIL Open Font License](site/fonts/Archivo-OFL.txt).
+
+Photo: Michal Jarmoluk, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), with the ad names painted over. It shows a stadium in Poland that is not in the data ([source](site/img/SOURCE.md)).
 
 This project is not affiliated with SkillCorner, Nielsen, any club or any broadcaster.
